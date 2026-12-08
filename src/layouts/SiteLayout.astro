@@ -2,6 +2,7 @@
 import Header from '@/components/Header.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { siteConfig } from '@/config/site';
+import { sitePath } from '@/utils/paths';
 import '@/styles/global.css';
 
 interface Props {
@@ -12,10 +13,15 @@ interface Props {
   ogImage?: string;
 }
 const { title, description = siteConfig.description, breadcrumbs = [], noIndex = false, ogImage } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const canonical = new URL(`${base}${Astro.url.pathname.replace(/^\/+/, '')}`, Astro.site);
-const imageUrl = new URL(ogImage ?? `${base}images/og-default.svg`, Astro.site);
-const homeUrl = new URL(base, Astro.site);
+const base = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/`;
+const rawPath = Astro.url.pathname;
+const routePath = rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath.replace(/^\/+/, '');
+const canonical = new URL(`${base}${routePath}`, Astro.site);
+const imagePath = ogImage
+  ? (/^https?:\/\//i.test(ogImage) ? ogImage : sitePath(ogImage))
+  : sitePath('/images/og-default.svg');
+const imageUrl = new URL(imagePath, Astro.site);
+const homeUrl = new URL(sitePath('/'), Astro.site);
 const pageTitle = `${title} | ${siteConfig.name}`;
 ---
 <!doctype html>
@@ -38,11 +44,11 @@ const pageTitle = `${title} | ${siteConfig.name}`;
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-    {import.meta.env.PROD && <link rel="stylesheet" href={`${base}pagefind/pagefind-component-ui.css`} />}
+    {import.meta.env.PROD && <link rel="stylesheet" href={sitePath('/pagefind/pagefind-component-ui.css')} />}
     <script is:inline>
       (() => {
         try {
@@ -52,7 +58,7 @@ const pageTitle = `${title} | ${siteConfig.name}`;
         } catch { document.documentElement.dataset.theme = 'light'; }
       })();
     </script>
-    {import.meta.env.PROD && <script is:inline src={`${base}pagefind/pagefind-component-ui.js`} type="module"></script>}
+    {import.meta.env.PROD && <script is:inline src={sitePath('/pagefind/pagefind-component-ui.js')} type="module"></script>}
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -70,7 +76,7 @@ const pageTitle = `${title} | ${siteConfig.name}`;
     <main id="main-content"><slot /></main>
     <footer class="site-footer" data-pagefind-ignore>
       <div class="footer-inner">
-        <a class="footer-brand" href={`${base}`}>
+        <a class="footer-brand" href={sitePath('/')}>
           <span>{siteConfig.name}</span><small>{siteConfig.tagline}</small>
         </a>
         <p>© {new Date().getFullYear()} {siteConfig.author}</p>
