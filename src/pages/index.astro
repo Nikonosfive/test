@@ -45,12 +45,12 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
   </section>
 
   <section class="section-block page-shell">
-    <div class="section-heading"><div><p class="eyebrow">SELECTED WORKS</p><h2>写真の一部</h2></div><LinkButton href="/gallery/" label="ギャラリーへ" /></div>
+    <div class="section-heading"><div><p class="eyebrow">Photos</p><h2>写真の一部</h2></div><LinkButton href="/gallery/" label="ギャラリーへ" /></div>
     <Carousel items={galleryItems} />
   </section>
 
   <section class="section-block page-shell contact-strip">
-    <div><p class="eyebrow">ELSEWHERE</p><h2>外部リンク</h2></div>
+    <div><p class="eyebrow">Social Links</p><h2>外部リンク</h2></div>
     <SocialLinks />
   </section>
 </SiteLayout>
