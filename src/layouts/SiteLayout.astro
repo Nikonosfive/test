@@ -13,7 +13,8 @@ interface Props {
   ogImage?: string;
 }
 const { title, description = siteConfig.description, breadcrumbs = [], noIndex = false, ogImage } = Astro.props;
-const base = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/`;
+const base = sitePath('/');
+const pagefindBundlePath = sitePath('/pagefind/');
 const rawPath = Astro.url.pathname;
 const routePath = rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath.replace(/^\/+/, '');
 const canonical = new URL(`${base}${routePath}`, Astro.site);
@@ -70,7 +71,7 @@ const pageTitle = `${title} | ${siteConfig.name}`;
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へスキップ</a>
-    <pagefind-config base-url={base}></pagefind-config>
+    <pagefind-config base-url={base} bundle-path={pagefindBundlePath} lang="ja"></pagefind-config>
     <Header />
     <Breadcrumbs items={breadcrumbs} />
     <main id="main-content"><slot /></main>

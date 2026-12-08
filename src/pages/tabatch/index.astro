@@ -1,0 +1,227 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { sitePath } from '@/utils/paths';
+
+const shots = {
+  stopwatchIdle: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdSvJAkmQozSV8a36RL1cJuYD8iCHDTe6lLUMg4MS6ZOrnlkLcxyjU2tBMnqrezhVS4-3yc65Zc9mevIMYfeBarJS2Wk51OxFP6RWxojeS9JI57addcOsqZLl1yU8tClsD94twRzJGogk02MtBN7BKEASqrLZDjGaWLw7ruwia_7S4C7bFf1ZaVXK2s9Sm8s5rXNPtH1r23VT96ygWA8diQunsIw-f7ki1m0axSQIE=w1280',
+  timer: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfyLrIh0XmtPkZmynlWJ9SBRU-juzf24Sgdq_Gt6Hj-oOKMaSExv_uHLItJJ4FqH4JTbG3aXg9rvzADYk7P-utwTve4afKBJVUi95PcmIjf-8xYKr1VL_Pf_7VY9ZV4wAFiQZtFHUv0eIp8MIIqqggeFnRsLqlhGTbaZZKEyjfxvNqDUp3LWVxbYZE4EQR_el8CB26_ZzZ2Mzgkdsf9I_MPDcKAkvYvNCfZgDHlRpP8=w1280',
+  clock: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQealUtNJ_cdU24GvWO1Q8EgzRsO70_nNe0P80wj0AjEBTxF6wl_gcvI3nwWN4Js4Z2GaGhpaBEQPSCTbbcyK1SqHtuW4l9Xkcf68HKE4dARMti7PE4QbRgs3rd3b3g9QI4SOFypL_WpvajRzhhStzNNJgizhas6I9gW4hN3-VSdWOWGLhpxZpkncrY7-_joN8kTG4fSvhFsX94RKw4z9DG-ggHnqWstnpFinXHkHGc=w1280',
+  stopwatchRun: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdyQnfPoARswQwHc1qg-ezeoQXUorFLPxy1o_a1fj4LyLHF8pkkTwvaJXtwnhcAH1VyB33OrpTpD3ofPzlx4o3VTFuYSyETesBAlwgq5gRgXdH1s1-2mQ_ICNi56HC6fFPEZqrSX5S6CnwlhxH1rgYDMi9MhRhQPvoBtQIwYsmT4JbgDnrf4AYU1OuraIoXwizM_dNqFipsREdCzymS3GyalHEuDd4KWCZxXkeF=w1280',
+  analogSettings: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfFgUExRYONjmvUrYGFFl0LikiD868U_q-cepo1nrDowg9u7lxoNpiAXSqTfvDUkEWDshvkcDMtYcXp3EXlb-dEPY6Caivz5zg_3ruaeyadoCpRUrVoooIdoEPyHxrgWa-Ii3zrxO10YesK6Cg5t2kzWc32uOkrysJPl6Pj2x7Fr2_-3uryntZUyNc7SkoBnTRqzjOPgs7olIYzCBtNg46rEtAN4SyZN1JTY1si=w1280',
+  settings: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcRRcMmqSvNIw4rO-dwTEH5nsfohjAI2OlRmVro5g_7pLptQWQLHJCELLWmgXdn55a-4-bz71780_1sq8DW30K17V3gi_QMA0HdW0B4CvTxVXxiwZzZg2W8pGFvDT4UY5KWYsp5P5vhghWBqK-yG1i6KemqrF852qiwCLMxU-PHf8SIbYHbqESH_BVEbmUd70LjC9K3k0qHjzNyzmfl4eQzyDPu1uxW97OucK5Q=w1280',
+  green: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQecrxnOy8qxVVS-WNCalMEE1c3L8Op8EUtPTvegGSodtksu4y_dD7pyo2V7cU0RRTkET3ZSsSBTkD3BfaYzztqF6s3CND4UTss6jzU_DlNtWdz0oT6IPxcdOh7eRbwbjWIaYrHhCQJuIvq1-F66tS7VRTbe28SBV4DzGqTEuWHY11kX2i3IknbHaqtgFt0fVrvFVkpgCYKRXWSDxxgUC_FXIUAL3_g0cBcPu01cRuI=w1280',
+  blue: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeC1_2ta2ZHm6oKHBGiyoMftpoSMyMoKGGH5v1BrCWHyF2OdgA5DN-qR5AUjxuRG6K9vOt8vhFkeKnt6RaawJKYI_u84dLvu6NMIxhy_wOCOSwTInmAToeV3Iw1RlTYOhBcL2MerBnC54UCgxe3T0AyWMg0DNpSYbFUsySgdNgfQwcBzs2UwrUt38kloWmph-uDVJiPSRUMXa-qK3Jc7TfE9a_iMn-bh8G7dpEFMzc=w1280',
+  yellowAnalog: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQffLnE_5kAMoqhMrQ9I5_UlXyM1MeRQvYvB6svP9ERypFmdvbxj2Cihi8F_xRrvrCSE79eRAyqcND2NAT-ipDX44OlTzWgQjCe1zosWWqQxK6Xigbul8UQWerEyb8b504-suZ0Zf5w9ATWc0p_kWLz3xVbDxuvkUXAatepJdMaI1yY0yQXLncfrdfPWCJDd6ulSuNKSYOwocA0q2HePNzSpNmtGI6pA9EK7g1kRfwU=w1280',
+  logo8: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd2wU3yo2vNZVtE7rLFG34d6oXiiReIPXHqmmOW0rLG6RqJ6pWtPEuKTwgwi-voT9tp_woycMkddrL3IZMJBpy68br-1KuKpgRC7k1Ufd_MyHAb0V7S1W5tBfW10--4gRsndopB3Ssvx4uIVvy7EtnlDWrOSkx6v6vWtaBYIhqg1qJe3xkHw6WNeAKLn1o7rvbNfN3Rwh0eVgh3HtTgYhmDiujPqSTC5EEdwXNio8Q=w1280',
+  logoAnalog: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdGC0y4uoUD8rRl9k2qZC8N1f6GjdDNFD37vKSfP94kxmoukMbFTODizJoxnk5WEsGOIH4kPPSzJ4PELB7E629Iso90mu84_ZMCt4bJK-p92Rzs66vXo1vC02pnAUYEaYP5D2OO7TZiLUP4v4WxZUJK5HyAgwEBLzghpd5HuV1OVnaaYv9_B_LIxx2-aXnsgdltkEpB_csv7pPhR6M8txCYybEmRBiRspdQ_VUkbvY=w1280',
+  logoQabatch: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfec5_TtTM31cZbXffc4Ar6yXbBmD14yRTszfCVbx7I6EOqZdlM-3V5qS9m90R8C7pBsE3IKOrjqIZNSF4NkSIEyN3ZVFWZH7vTO7-WyvXtH7srLRO5JqElBIQy6eI5OWiAQ0r7I25YiWYWYUAOJNSLTAt-qF_ExqHy7IzHJJGG5zSeO1pIoAhK4e8XyadR9csCRVmcnA8OneDTlg6XvU_M545lk2pmTI4GWaFreFs=w1280',
+};
+---
+
+<SiteLayout
+  title="Tabatch｜タバッチ！"
+  description="時計・ストップウォッチ・タイマーを備えた、多機能な時間管理ウェブアプリ Tabatch の紹介。色やフォントなどを自在にカスタマイズでき、PWAとして利用できます。"
+  breadcrumbs={[{ label: 'Tabatch' }]}
+>
+  <div class="tabatch-page">
+    <section class="tabatch-hero page-shell">
+      <div class="tabatch-hero-copy">
+        <p class="eyebrow">TIME MANAGEMENT WEB APP / PWA</p>
+        <h1>使い勝手の良い時計を、<br /><span>あなたに。</span></h1>
+        <p class="tabatch-name">Tabatch <span>｜タバッチ！</span></p>
+        <p class="tabatch-lead">時計、タイマー、ストップウォッチ。<br />必要な時間の道具を、ひとつの画面に。</p>
+        <p class="tabatch-summary">アプリストアからのダウンロード不要で、PC・スマートフォン・タブレットなど、さまざまなデバイスから利用できます。</p>
+        <div class="tabatch-actions">
+          <a class="tabatch-primary-link" href="https://watch.tadr-tech.info/" target="_blank" rel="noopener noreferrer">Tabatchを使う <span aria-hidden="true">↗</span></a>
+          <a class="tabatch-secondary-link" href="https://github.com/Nikonosfive/Tabatch" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+        </div>
+      </div>
+      <figure class="tabatch-hero-image">
+        <img src={shots.green} alt="グリーンの背景に時刻を大きく表示したTabatchのデジタル時計" fetchpriority="high" />
+        <figcaption>Tabatch 8 / Digital clock</figcaption>
+      </figure>
+    </section>
+
+    <section class="tabatch-section page-shell" id="functions">
+      <div class="tabatch-section-head">
+        <p class="eyebrow">01 / BASIC FUNCTIONS</p>
+        <h2>時計、タイマー、<br class="mobile-break" />ストップウォッチ</h2>
+        <p>日常的に使う3つの時間機能を搭載。画面下部のタブや左右キー、フリック操作で切り替えられます。</p>
+      </div>
+      <div class="tabatch-shot-grid three">
+        <figure class="tabatch-shot"><img src={shots.clock} alt="時刻と日付を表示するデジタル時計" loading="lazy" /><figcaption><strong>時計</strong><span>現在時刻と日付を表示</span></figcaption></figure>
+        <figure class="tabatch-shot"><img src={shots.timer} alt="残り時間30秒を表示するタイマー画面" loading="lazy" /><figcaption><strong>タイマー</strong><span>設定した時間をカウントダウン</span></figcaption></figure>
+        <figure class="tabatch-shot"><img src={shots.stopwatchIdle} alt="ストップウォッチの初期画面" loading="lazy" /><figcaption><strong>ストップウォッチ</strong><span>経過時間とラップを記録</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="tabatch-section tabatch-section-muted" id="settings">
+      <div class="page-shell">
+        <div class="tabatch-section-head">
+          <p class="eyebrow">02 / PERSONAL SETTINGS</p>
+          <h2>お好みの設定で使えます</h2>
+          <p>タイマーの時間、表示方法、フォント、機能のオン・オフなど、用途や好みに合わせて調整できます。</p>
+        </div>
+        <div class="tabatch-shot-grid two">
+          <figure class="tabatch-shot"><img src={shots.settings} alt="タイマーや色などを調整できる設定メニュー" loading="lazy" /><figcaption><strong>設定メニュー</strong><span>必要な機能をまとめて管理</span></figcaption></figure>
+          <figure class="tabatch-shot"><img src={shots.analogSettings} alt="アナログ時計と設定パネルを表示した画面" loading="lazy" /><figcaption><strong>表示のカスタマイズ</strong><span>デジタル・アナログなどを切り替え</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabatch-section page-shell" id="colors">
+      <div class="tabatch-section-head">
+        <p class="eyebrow">03 / COLOR CUSTOMIZATION</p>
+        <h2>256<sup>6</sup> 通りの組み合わせ</h2>
+        <p>背景色や文字色などを自由に選択。プリセットに加えて、細かな色の調整にも対応しています。</p>
+      </div>
+      <div class="tabatch-shot-grid three tabatch-color-shots">
+        <figure class="tabatch-shot"><img src={shots.green} alt="グリーンと淡いイエローの配色例" loading="lazy" /><figcaption><strong>Green</strong><span>落ち着いた配色</span></figcaption></figure>
+        <figure class="tabatch-shot"><img src={shots.blue} alt="淡いブルーと濃いブルーの配色例" loading="lazy" /><figcaption><strong>Blue</strong><span>明るい配色</span></figcaption></figure>
+        <figure class="tabatch-shot"><img src={shots.yellowAnalog} alt="黄色い背景のアナログ時計の配色例" loading="lazy" /><figcaption><strong>Yellow</strong><span>高い視認性の配色</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="tabatch-section tabatch-offline" id="offline">
+      <div class="page-shell tabatch-offline-inner">
+        <div>
+          <p class="eyebrow">04 / PROGRESSIVE WEB APP</p>
+          <h2>オフライン対応の<br />ウェブアプリ</h2>
+          <p>Tabatchはプログレッシブウェブアプリ（PWA）として設計されています。ホーム画面に追加しておけば、対応環境ではアプリのように起動でき、基本的な機能をオフラインでも利用できます。</p>
+        </div>
+        <div class="tabatch-offline-note">
+          <span class="offline-mark" aria-hidden="true">◎</span>
+          <strong>Installable / Offline-ready</strong>
+          <span>ブラウザからそのまま利用できます。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabatch-section page-shell" id="accessibility">
+      <div class="tabatch-section-head">
+        <p class="eyebrow">05 / ACCESSIBILITY</p>
+        <h2>デバイスを選ばず、<br class="mobile-break" />操作しやすく</h2>
+        <p>スマートフォンからPCまで、画面サイズに応じてレイアウトを調整。タッチ操作だけでなく、キーボードでも主要な機能を操作できます。</p>
+      </div>
+      <div class="tabatch-access-grid">
+        <div><span>01</span><strong>Responsive</strong><p>小さな画面でも時刻表示を優先し、操作パネルを使いやすい位置に配置します。</p></div>
+        <div><span>02</span><strong>Touch & Keyboard</strong><p>タップやフリックに加えて、矢印キー・Space・Escなどで操作できます。</p></div>
+        <div><span>03</span><strong>Customizable</strong><p>色やフォント、表示形式を調整して、自分に合う画面にできます。</p></div>
+      </div>
+    </section>
+
+    <section class="tabatch-try page-shell">
+      <p class="eyebrow">TRY TABATCH</p>
+      <h2>まずは、使ってみてください。</h2>
+      <p>時刻表示や日付表示をタップしてみると、表示が切り替わります。画面上のメニューから、さらに多くの機能を設定できます。</p>
+      <a class="tabatch-primary-link" href="https://watch.tadr-tech.info/" target="_blank" rel="noopener noreferrer">サービスサイトを開く <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="tabatch-section page-shell" id="resources">
+      <div class="tabatch-section-head">
+        <p class="eyebrow">06 / PROJECT FAMILY</p>
+        <h2>Tabatchのリソース</h2>
+        <p>Tabatch 8は、時計表示や周辺機能を発展させてきた複数のプロジェクトを統合して構成されています。</p>
+      </div>
+      <div class="tabatch-logo-grid">
+        <figure><img src={shots.logo8} alt="Tabatch 8 ロゴ" loading="lazy" /><figcaption>Tabatch 8</figcaption></figure>
+        <figure><img src={shots.logoAnalog} alt="Tabatch Analog ロゴ" loading="lazy" /><figcaption>Tabatch Analog</figcaption></figure>
+        <figure><img src={shots.logoQabatch} alt="Qabatch ロゴ" loading="lazy" /><figcaption>Qabatch</figcaption></figure>
+      </div>
+      <div class="tabatch-developer">
+        <p class="eyebrow">DEVELOPMENT</p>
+        <p>Tabatchは、NikonosfiveとSEI2423による共同開発プロジェクトです。</p>
+        <div class="tabatch-actions">
+          <a class="tabatch-secondary-link" href="https://github.com/Nikonosfive/Tabatch" target="_blank" rel="noopener noreferrer">ソースコード / GitHub ↗</a>
+          <a class="tabatch-secondary-link" href="https://www.tadr-tech.info/kikaku/htu" target="_blank" rel="noopener noreferrer">使い方・機能紹介 ↗</a>
+        </div>
+      </div>
+      <p class="tabatch-footnote">※オフライン時の利用範囲、フォントのキャッシュ、通知・アラームなどの挙動は、ブラウザや端末の仕様によって異なります。最新の仕様はサービスサイトおよびリリース情報をご確認ください。</p>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .tabatch-page { overflow: hidden; }
+  .tabatch-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .88fr); align-items: center; gap: clamp(42px, 7vw, 100px); min-height: 620px; padding-block: 92px 110px; }
+  .tabatch-hero-copy { max-width: 620px; }
+  .tabatch-hero h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.4rem); font-weight: 400; line-height: 1.48; letter-spacing: .035em; }
+  .tabatch-hero h1 span { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  .tabatch-name { margin: 30px 0 14px; font-size: 21px; letter-spacing: .06em; }
+  .tabatch-name span { color: var(--muted); font-size: 15px; }
+  .tabatch-lead { margin: 0 0 14px; font-size: 17px; line-height: 2; }
+  .tabatch-summary { max-width: 480px; margin: 0; color: var(--muted); font-size: 13px; }
+  .tabatch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 30px; }
+  .tabatch-primary-link, .tabatch-secondary-link { display: inline-flex; align-items: center; gap: 14px; min-height: 42px; border-bottom: 1px solid var(--line-strong); font-size: 13px; }
+  .tabatch-primary-link { padding-inline: 2px; border-color: var(--text); }
+  .tabatch-primary-link span { font-family: Arial, sans-serif; }
+  .tabatch-primary-link:hover, .tabatch-secondary-link:hover { border-color: var(--text); }
+  .tabatch-hero-image { margin: 0; }
+  .tabatch-hero-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .tabatch-hero-image figcaption, .tabatch-shot figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; color: var(--muted); font-size: 10px; }
+  .tabatch-section { padding-block: 96px; border-top: 1px solid var(--line); }
+  .tabatch-section-head { max-width: 720px; margin-bottom: 42px; }
+  .tabatch-section-head h2, .tabatch-offline h2, .tabatch-try h2 { margin: 0 0 16px; font-size: clamp(1.8rem, 3.6vw, 3rem); font-weight: 400; line-height: 1.55; letter-spacing: .035em; }
+  .tabatch-section-head > p:last-child, .tabatch-offline p:not(.eyebrow), .tabatch-try > p:not(.eyebrow) { max-width: 680px; margin: 0; color: var(--muted); font-size: 13px; }
+  .tabatch-shot-grid { display: grid; gap: 24px; }
+  .tabatch-shot-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tabatch-shot-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabatch-shot { min-width: 0; margin: 0; }
+  .tabatch-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface); }
+  .tabatch-shot figcaption strong { color: var(--text); font-size: 12px; font-weight: 500; }
+  .tabatch-shot figcaption span { text-align: right; }
+  .tabatch-section-muted { background: var(--surface); }
+  .tabatch-section-muted .tabatch-shot img { border: 1px solid var(--line); }
+  .tabatch-color-shots img { aspect-ratio: 16 / 10; }
+  .tabatch-section-head sup { font-size: .5em; vertical-align: super; }
+  .tabatch-offline { background: var(--text); color: var(--bg); }
+  .tabatch-offline-inner { display: grid; grid-template-columns: 1fr 260px; align-items: center; gap: 60px; }
+  .tabatch-offline .eyebrow, .tabatch-offline p:not(.eyebrow) { color: color-mix(in srgb, var(--bg) 68%, transparent); }
+  .tabatch-offline-note { display: grid; gap: 8px; justify-items: start; padding-left: 26px; border-left: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); }
+  .offline-mark { font-size: 34px; line-height: 1; }
+  .tabatch-offline-note strong { font-size: 13px; font-weight: 400; }
+  .tabatch-offline-note span:last-child { color: color-mix(in srgb, var(--bg) 68%, transparent); font-size: 11px; }
+  .tabatch-access-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .tabatch-access-grid > div { display: grid; align-content: start; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+  .tabatch-access-grid span { color: var(--muted); font: 10px Arial, sans-serif; }
+  .tabatch-access-grid strong { font-size: 14px; font-weight: 400; }
+  .tabatch-access-grid p { margin: 0; color: var(--muted); font-size: 12px; }
+  .tabatch-try { padding-block: 90px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+  .tabatch-try > p:not(.eyebrow) { margin-inline: auto; }
+  .tabatch-try .tabatch-primary-link { margin-top: 28px; }
+  .tabatch-logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tabatch-logo-grid figure { display: grid; align-content: center; gap: 12px; min-height: 170px; margin: 0; padding: 18px; border: 1px solid var(--line); }
+  .tabatch-logo-grid img { width: 100%; height: 74px; object-fit: contain; }
+  .tabatch-logo-grid figcaption { color: var(--muted); text-align: center; font-size: 11px; }
+  .tabatch-developer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 52px; padding-block: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tabatch-developer .eyebrow { margin-bottom: 5px; }
+  .tabatch-developer p:not(.eyebrow) { margin: 0; font-size: 13px; }
+  .tabatch-developer .tabatch-actions { margin: 0; }
+  .tabatch-footnote { max-width: 820px; margin: 24px 0 0; color: var(--muted); font-size: 10px; }
+  .mobile-break { display: none; }
+  @media (max-width: 800px) {
+    .tabatch-hero { grid-template-columns: 1fr; gap: 44px; min-height: 0; padding-block: 70px 76px; }
+    .tabatch-hero-image { max-width: 620px; }
+    .tabatch-section { padding-block: 72px; }
+    .tabatch-offline-inner { grid-template-columns: 1fr; gap: 38px; }
+    .tabatch-offline-note { padding: 0; border: 0; }
+    .tabatch-developer { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 600px) {
+    .tabatch-hero { padding-block: 52px 62px; }
+    .tabatch-hero h1 { font-size: clamp(2rem, 10vw, 3.1rem); }
+    .tabatch-name { margin-top: 24px; }
+    .tabatch-lead { font-size: 15px; }
+    .tabatch-section { padding-block: 60px; }
+    .tabatch-section-head { margin-bottom: 28px; }
+    .tabatch-shot-grid.three, .tabatch-shot-grid.two, .tabatch-access-grid, .tabatch-logo-grid { grid-template-columns: 1fr; }
+    .tabatch-shot-grid { gap: 26px; }
+    .tabatch-shot img { aspect-ratio: 16 / 9; }
+    .tabatch-shot figcaption { align-items: flex-start; flex-direction: column; gap: 2px; }
+    .tabatch-shot figcaption span { text-align: left; }
+    .tabatch-access-grid { gap: 22px; }
+    .tabatch-try { padding-block: 66px; text-align: left; }
+    .mobile-break { display: initial; }
+    .tabatch-logo-grid figure { min-height: 130px; }
+  }
+</style>

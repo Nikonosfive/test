@@ -25,6 +25,15 @@ const tocItems = [
   </header>
   <div class="content-layout page-shell">
     <article class="prose">
+      <section class="nested-pages-index">
+        <p class="eyebrow">PAGE HIERARCHY / MARKDOWN</p>
+        <h2>階層ページのサンプル</h2>
+        <p>Markdownファイルをフォルダに追加すると、下位ページを何階層でも作成できます。以下は実際に生成されるサンプルです。</p>
+        <div class="button-row">
+          <LinkButton href="/page/guide/" label="ガイド（第1階層）" />
+          <LinkButton href="/page/guide/first-page/" label="最初の下位ページ" />
+        </div>
+      </section>
       <Toc items={tocItems} />
       <h2 id="text-links">テキストリンク</h2>
       <p>塗りつぶしを避け、細い下線と文字で構成したシンプルなリンクボタンです。</p>
@@ -63,3 +72,9 @@ const tocItems = [
     <aside class="page-aside"><p class="eyebrow">PAGE NOTE</p><p>ページ本文はMarkdownまたはAstroコンポーネントで自由に組み立てられます。</p><LinkButton href="/gallery/" label="ギャラリーを見る" /></aside>
   </div>
 </SiteLayout>
+
+<style>
+  .nested-pages-index { margin: 0 0 38px; padding: 22px 0 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .nested-pages-index h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 20px; }
+  .nested-pages-index p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
+</style>

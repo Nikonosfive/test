@@ -13,14 +13,14 @@
 
 `astro.config.mjs` の次の2項目を編集します。
 
+現在の公開先では、次の値を使用します。
+
 ```js
-const site = 'https://YOUR-USERNAME.github.io';
-const base = '/YOUR-REPOSITORY';
+const site = 'https://site.tadr-tech.info';
+const base = '/test';
 ```
 
-- 通常のリポジトリサイト: `site` は `https://ユーザー名.github.io`、`base` は `/リポジトリ名`
-- `ユーザー名.github.io` リポジトリ: `base` は空文字 `''`
-- 独自ドメイン: `site` を独自ドメインにし、`base` は空文字 `''`
+公開先を別のドメインやディレクトリへ変更する場合だけ、`site` と `base` を合わせて変更してください。独自ドメインのルート直下で公開する場合は `base = ''` です。
 
 ## 2. GitHub Pagesへ公開（Node.js不要）
 
@@ -119,3 +119,50 @@ Zen Old Mincho はGoogle Fontsから読み込みます。フォントの読み�
 ## 注意
 
 GitHub Pagesは静的ホスティングです。サーバー側のフォーム送信、ログイン、データベース、管理画面などは標準では動きません。必要になった場合は外部サービスと連携します。
+
+## 10. 下位ページを追加（階層ページ）
+
+汎用ページの下に、何階層でもページを追加できます。Node.jsは不要です。Markdownファイルを `src/content/pages/` に追加するだけで、GitHub Actionsが公開ページを生成します。
+
+例：
+
+```text
+src/content/pages/
+├── guide.md
+└── guide/
+    ├── first-page.md
+    ├── outline.md
+    └── outline/
+        └── details.md
+```
+
+URLは次のようになります（現在の公開先 `https://site.tadr-tech.info/test/` の場合）：
+
+- `guide.md` → `/test/page/guide/`
+- `guide/first-page.md` → `/test/page/guide/first-page/`
+- `guide/outline/details.md` → `/test/page/guide/outline/details/`
+
+Markdownの先頭にタイトルと説明を記述します。
+
+```yaml
+---
+title: ページタイトル
+description: ページの概要
+draft: false
+---
+
+## 見出し
+本文をここに書きます。
+```
+
+フォルダに対応する親ページのMarkdownファイルも用意すると、パンくずリストに親ページが自動表示されます。たとえば `guide/outline/details.md` の親ページとして `guide.md` と `guide/outline.md` を置きます。内部リンクは、Markdownファイルの場所から見た相対リンクにすると、`/test/` のような公開サブパスでも動作します。
+
+## 11. Tabatch紹介ページ
+
+`src/pages/tabatch/index.astro` がTabatch紹介ページです。公開URLは `/test/tabatch/` です。時計・タイマー・ストップウォッチ、カスタマイズ、PWA、操作性、関連リソースを紹介します。時計アプリ本体は `https://watch.tadr-tech.info/` にあり、このページは紹介ページです。
+
+スクリーンショットとロゴは、元の紹介ページで公開されているGoogle Sites画像CDNを参照しています。独自ドメイン側の外部画像が将来変更・削除された場合は、`shots` オブジェクトのURLを差し替えるか、画像を `public/images/tabatch/` に配置してローカル参照へ変更してください。
+
+## 12. Pagefind検索のサブパス設定
+
+`src/layouts/SiteLayout.astro` の `<pagefind-config>` に `bundle-path` を明示しています。`base-url` は検索結果のリンクに付けるサイトのベースパス、`bundle-path` はPagefindのインデックスファイルが置かれたディレクトリです。`/test/` で公開する場合、検索バンドルの場所は `/test/pagefind/` になります。

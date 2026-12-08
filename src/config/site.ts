@@ -9,6 +9,7 @@ export const siteConfig = {
     { label: 'ホーム', href: '/' },
     { label: 'このサイトについて', href: '/page/' },
     { label: 'ギャラリー', href: '/gallery/' },
+    { label: 'Tabatch', href: '/tabatch/' },
     { label: 'ブログ', href: '/blog/' },
   ],
   social: {
