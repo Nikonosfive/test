@@ -14,7 +14,7 @@ import { sitePath } from '@/utils/paths';
   <div class="carousel-track" data-carousel-track tabindex="0">
     {items.map((item) => (
       <figure class="carousel-slide">
-        <img src={sitePath(item.image)} alt={item.alt} loading="lazy" width="720" height="480" />
+        <img src={sitePath(item.image)} alt={item.alt} loading="lazy" decoding="async" width="720" height="480" />
         <figcaption><strong>{item.title}</strong>{item.description && <span>{item.description}</span>}</figcaption>
       </figure>
     ))}
