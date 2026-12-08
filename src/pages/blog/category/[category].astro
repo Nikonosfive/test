@@ -23,7 +23,7 @@ const archives = [...archiveMap.values()].sort((a, b) => b.year - a.year || b.mo
 const categories = [...categoryMap.values()].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
 ---
 <SiteLayout title={`${categoryName}の記事`} description={`カテゴリ「${categoryName}」の記事一覧です。`} breadcrumbs={[{ label: 'ブログ', href: '/blog/' }, { label: 'カテゴリ別', href: '/blog/' }, { label: categoryName }]}>
-  <div class="page-intro page-shell"><p class="eyebrow">CATEGORY</p><h1>{categoryName}</h1><p>{posts.length}件の記事</p></div>
+  <div class="page-intro page-shell"><p class="eyebrow">Category</p><h1>{categoryName}</h1><p>{posts.length}件の記事</p></div>
   <div class="blog-layout page-shell">
     <section class="blog-main"><div class="post-list post-list-large">
       {posts.map((post) => <article class="post-list-item"><a class="post-row" href={sitePath(`/blog/${post.id}/`)}><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('ja-JP')}</time><span class="post-row-title">{post.data.title}</span><span class="post-category">{post.data.category}</span><span class="row-arrow">↗</span></a><p>{post.data.description}</p></article>)}
