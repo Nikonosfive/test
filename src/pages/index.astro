@@ -13,14 +13,14 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
 <SiteLayout title="ホーム" description={siteConfig.description} breadcrumbs={[{ label: 'ホーム' }]}>
   <section class="home-hero page-shell">
     <p class="eyebrow">{siteConfig.tagline}</p>
-    <h1>日々の断片を、<br />静かに残す。</h1>
-    <p class="hero-description">写真、文章、記録。<br />ここに、この場所についての短い紹介文を掲載します。</p>
+    <h1>Welcome to TADR</h1>
+    <p class="hero-description">ようこそ、TADRへ。こちらではおもな制作物などを発信します。</p>
     <LinkButton href="/page/" label="このサイトについて" />
-    <span class="hero-index">EST. 2026　/　PERSONAL ARCHIVE</span>
+    <span class="hero-index">↓Scroll</span>
   </section>
 
   <section class="section-block page-shell">
-    <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>コンテンツ</h2></div><span class="section-number">01 — 03</span></div>
+    <div class="section-heading"><div><p class="eyebrow">Contents</p><h2>コンテンツ</h2></div><span class="section-number"></span></div>
     <div class="feature-grid">
       <ImageLink href="/gallery/" image="images/gallery/sample-01.svg" alt="ギャラリーのイメージ" title="Gallery" description="写真と視覚的な記録" />
       <ImageLink href="/blog/" image="images/gallery/sample-02.svg" alt="ブログのイメージ" title="Journal" description="日々の出来事と思考" />
@@ -29,7 +29,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
   </section>
 
   <section class="section-block page-shell">
-    <div class="section-heading"><div><p class="eyebrow">LATEST STORIES</p><h2>最近の記事</h2></div><LinkButton href="/blog/" label="記事一覧" /></div>
+    <div class="section-heading"><div><p class="eyebrow">Latest articles</p><h2>最近の記事</h2></div><LinkButton href="/blog/" label="記事一覧" /></div>
     {posts.length > 0 ? (
       <div class="post-list">
         {posts.map((post) => (
