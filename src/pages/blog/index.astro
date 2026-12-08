@@ -18,15 +18,15 @@ for (const post of posts) {
 const archives = [...archiveMap.values()].sort((a, b) => b.year - a.year || b.month - a.month);
 const categories = [...categoryMap.values()].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
 ---
-<SiteLayout title="ブログ" description="日々の記録や考えたことを綴るブログです。" breadcrumbs={[{ label: 'ブログ' }]}>
+<SiteLayout title="ブログ" description="備忘録や、更新情報を掲載します" breadcrumbs={[{ label: 'ブログ' }]}>
   <header class="page-intro page-shell">
-    <p class="eyebrow">JOURNAL / ALL POSTS</p>
+    <p class="eyebrow">Blog/p>
     <h1>ブログ</h1>
-    <p>日々の記録、考えたこと、制作の記録など。</p>
+    <p>Dev Blog、備忘録など</p>
   </header>
   <div class="blog-layout page-shell">
     <section class="blog-main" aria-label="記事一覧">
-      <p class="result-count">{posts.length} ARTICLES</p>
+      <p class="result-count">{posts.length} Articles</p>
       {posts.length > 0 ? (
         <div class="post-list post-list-large">
           {posts.map((post) => (
