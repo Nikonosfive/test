@@ -6,7 +6,7 @@ import { sitePath } from '@/utils/paths';
 ---
 <aside class="blog-sidebar" aria-label="ブログの索引" data-pagefind-ignore>
   <section>
-    <h2>ARCHIVE <span>年月別</span></h2>
+    <h2>Archive <span>年月別</span></h2>
     <ul class="sidebar-list">
       {archives.map((item) => (
         <li><a href={sitePath(`/blog/archive/${item.year}/${String(item.month).padStart(2, '0')}/`)}><span>{item.year}.{String(item.month).padStart(2, '0')}</span><small>{item.count}</small></a></li>
@@ -14,7 +14,7 @@ import { sitePath } from '@/utils/paths';
     </ul>
   </section>
   <section>
-    <h2>CATEGORY <span>カテゴリ別</span></h2>
+    <h2>Category <span>カテゴリ別</span></h2>
     <ul class="sidebar-list">
       {categories.map((item) => (
         <li><a href={sitePath(`/blog/category/${item.slug}/`)}><span>{item.name}</span><small>{item.count}</small></a></li>
