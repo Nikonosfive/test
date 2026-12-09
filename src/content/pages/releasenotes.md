@@ -1,23 +1,6 @@
 ---
 title: Tabatch リリースノート
 description: Tabatchのリリースノートです。。
-import SiteLayout from '@/layouts/SiteLayout.astro';
-import LinkButton from '@/components/LinkButton.astro';
-import ImageLink from '@/components/ImageLink.astro';
-import Carousel from '@/components/Carousel.astro';
-import Toc from '@/components/Toc.astro';
-import SocialLinks from '@/components/SocialLinks.astro';
-import Accordion from '@/components/Accordion.astro';
-import Tabs from '@/components/Tabs.astro';
-import { galleryItems } from '@/data/gallery';
-const tocItems = [
-  { id: 'text-links', label: 'テキストリンク' },
-  { id: 'image-links', label: '画像付きリンク' },
-  { id: 'carousel', label: '画像カルーセル' },
-  { id: 'social', label: 'SNSリンク' },
-  { id: 'accordion', label: 'アコーディオン' },
-  { id: 'tabs', label: 'タブメニュー' },
-];
 ---
 
 ## Tabatch Versions
