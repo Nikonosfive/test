@@ -1,5 +1,3 @@
-
-
 ---
 title: Tabatch リリースノート
 description: Tabatchのリリースノートです。。
