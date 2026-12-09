@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
   return pages.map((entry) => {
     const parts = entry.id.split('/');
-    const breadcrumbs = [{ label: '汎用ページ', href: '/page/' }];
+    const breadcrumbs = [{ label: 'Documents', href: '/page/' }];
 
     // 途中階層に同名のMarkdownページがあれば、パンくずにも追加する。
     for (let index = 1; index < parts.length; index += 1) {
