@@ -3,17 +3,17 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 import { sitePath } from '@/utils/paths';
 
 const shots = {
-  stopwatchIdle: 'https://site.tadr-tech.info/test/images/tabatch/analog.png',
-  timer: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfyLrIh0XmtPkZmynlWJ9SBRU-juzf24Sgdq_Gt6Hj-oOKMaSExv_uHLItJJ4FqH4JTbG3aXg9rvzADYk7P-utwTve4afKBJVUi95PcmIjf-8xYKr1VL_Pf_7VY9ZV4wAFiQZtFHUv0eIp8MIIqqggeFnRsLqlhGTbaZZKEyjfxvNqDUp3LWVxbYZE4EQR_el8CB26_ZzZ2Mzgkdsf9I_MPDcKAkvYvNCfZgDHlRpP8=w1280',
-  clock: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQealUtNJ_cdU24GvWO1Q8EgzRsO70_nNe0P80wj0AjEBTxF6wl_gcvI3nwWN4Js4Z2GaGhpaBEQPSCTbbcyK1SqHtuW4l9Xkcf68HKE4dARMti7PE4QbRgs3rd3b3g9QI4SOFypL_WpvajRzhhStzNNJgizhas6I9gW4hN3-VSdWOWGLhpxZpkncrY7-_joN8kTG4fSvhFsX94RKw4z9DG-ggHnqWstnpFinXHkHGc=w1280',
-  stopwatchRun: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdyQnfPoARswQwHc1qg-ezeoQXUorFLPxy1o_a1fj4LyLHF8pkkTwvaJXtwnhcAH1VyB33OrpTpD3ofPzlx4o3VTFuYSyETesBAlwgq5gRgXdH1s1-2mQ_ICNi56HC6fFPEZqrSX5S6CnwlhxH1rgYDMi9MhRhQPvoBtQIwYsmT4JbgDnrf4AYU1OuraIoXwizM_dNqFipsREdCzymS3GyalHEuDd4KWCZxXkeF=w1280',
-  analogSettings: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfFgUExRYONjmvUrYGFFl0LikiD868U_q-cepo1nrDowg9u7lxoNpiAXSqTfvDUkEWDshvkcDMtYcXp3EXlb-dEPY6Caivz5zg_3ruaeyadoCpRUrVoooIdoEPyHxrgWa-Ii3zrxO10YesK6Cg5t2kzWc32uOkrysJPl6Pj2x7Fr2_-3uryntZUyNc7SkoBnTRqzjOPgs7olIYzCBtNg46rEtAN4SyZN1JTY1si=w1280',
-  settings: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcRRcMmqSvNIw4rO-dwTEH5nsfohjAI2OlRmVro5g_7pLptQWQLHJCELLWmgXdn55a-4-bz71780_1sq8DW30K17V3gi_QMA0HdW0B4CvTxVXxiwZzZg2W8pGFvDT4UY5KWYsp5P5vhghWBqK-yG1i6KemqrF852qiwCLMxU-PHf8SIbYHbqESH_BVEbmUd70LjC9K3k0qHjzNyzmfl4eQzyDPu1uxW97OucK5Q=w1280',
-  green: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQecrxnOy8qxVVS-WNCalMEE1c3L8Op8EUtPTvegGSodtksu4y_dD7pyo2V7cU0RRTkET3ZSsSBTkD3BfaYzztqF6s3CND4UTss6jzU_DlNtWdz0oT6IPxcdOh7eRbwbjWIaYrHhCQJuIvq1-F66tS7VRTbe28SBV4DzGqTEuWHY11kX2i3IknbHaqtgFt0fVrvFVkpgCYKRXWSDxxgUC_FXIUAL3_g0cBcPu01cRuI=w1280',
-  blue: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeC1_2ta2ZHm6oKHBGiyoMftpoSMyMoKGGH5v1BrCWHyF2OdgA5DN-qR5AUjxuRG6K9vOt8vhFkeKnt6RaawJKYI_u84dLvu6NMIxhy_wOCOSwTInmAToeV3Iw1RlTYOhBcL2MerBnC54UCgxe3T0AyWMg0DNpSYbFUsySgdNgfQwcBzs2UwrUt38kloWmph-uDVJiPSRUMXa-qK3Jc7TfE9a_iMn-bh8G7dpEFMzc=w1280',
-  yellowAnalog: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQffLnE_5kAMoqhMrQ9I5_UlXyM1MeRQvYvB6svP9ERypFmdvbxj2Cihi8F_xRrvrCSE79eRAyqcND2NAT-ipDX44OlTzWgQjCe1zosWWqQxK6Xigbul8UQWerEyb8b504-suZ0Zf5w9ATWc0p_kWLz3xVbDxuvkUXAatepJdMaI1yY0yQXLncfrdfPWCJDd6ulSuNKSYOwocA0q2HePNzSpNmtGI6pA9EK7g1kRfwU=w1280',
-  logo8: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd2wU3yo2vNZVtE7rLFG34d6oXiiReIPXHqmmOW0rLG6RqJ6pWtPEuKTwgwi-voT9tp_woycMkddrL3IZMJBpy68br-1KuKpgRC7k1Ufd_MyHAb0V7S1W5tBfW10--4gRsndopB3Ssvx4uIVvy7EtnlDWrOSkx6v6vWtaBYIhqg1qJe3xkHw6WNeAKLn1o7rvbNfN3Rwh0eVgh3HtTgYhmDiujPqSTC5EEdwXNio8Q=w1280',
-  logoAnalog: 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdGC0y4uoUD8rRl9k2qZC8N1f6GjdDNFD37vKSfP94kxmoukMbFTODizJoxnk5WEsGOIH4kPPSzJ4PELB7E629Iso90mu84_ZMCt4bJK-p92Rzs66vXo1vC02pnAUYEaYP5D2OO7TZiLUP4v4WxZUJK5HyAgwEBLzghpd5HuV1OVnaaYv9_B_LIxx2-aXnsgdltkEpB_csv7pPhR6M8txCYybEmRBiRspdQ_VUkbvY=w1280',
+  stopwatchIdle: 'https://site.tadr-tech.info/test/images/tabatch/zero-stop.png',
+  timer: 'https://site.tadr-tech.info/test/images/tabatch/timer.png',
+  clock: 'https://site.tadr-tech.info/test/images/tabatch/watch.png',
+  stopwatchRun: 'https://site.tadr-tech.info/test/images/tabatch/stopwatch.png',
+  analogSettings: 'https://site.tadr-tech.info/test/images/tabatch/ana-panel.png',
+  settings: 'https://site.tadr-tech.info/test/images/tabatch/panel.png',
+  green: 'https://site.tadr-tech.info/test/images/tabatch/green.png',
+  blue: 'https://site.tadr-tech.info/test/images/tabatch/purple.png',
+  yellowAnalog: 'https://site.tadr-tech.info/test/images/tabatch/yellow.png',
+  logo8: 'https://site.tadr-tech.info/test/images/tabatch/tabatch8.png',
+  logoAnalog: 'https://site.tadr-tech.info/test/images/tabatch/analog.png',
   logoQabatch: 'https://site.tadr-tech.info/test/images/tabatch/qabatch.png',
 };
 ---
