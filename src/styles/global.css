@@ -152,8 +152,9 @@ pagefind-searchbox { display: block; --pagefind-ui-scale: .82; --pagefind-ui-pri
 .carousel-arrows { display: flex; gap: 7px; }
 .carousel-arrows button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 0; background: transparent; cursor: pointer; }
 .carousel-arrows button:hover { border-color: var(--text); }
-.carousel-track { display: grid; width: 100%; max-width: 100%; min-width: 0; grid-auto-columns: minmax(0, 43%); grid-auto-flow: column; gap: 20px; overflow-x: auto; overscroll-behavior-inline: contain; padding-bottom: 12px; scroll-snap-type: x mandatory; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
-.carousel-slide { width: 100%; max-width: 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+.carousel-track { display: flex; align-items: flex-start; width: 100%; max-width: 100%; min-width: 0; gap: 20px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding: 0 0 12px; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.carousel-slide { flex: 0 0 43%; width: 43%; max-width: 43%; min-width: 0; margin: 0; scroll-snap-align: start; }
+.carousel-arrows button:disabled { opacity: .3; cursor: default; }
 .carousel-slide img { display: block; width: 100%; max-width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface); }
 .carousel-slide figcaption { display: grid; gap: 2px; padding-top: 10px; }
 .carousel-slide figcaption strong { font-size: 14px; font-weight: 400; }
@@ -268,7 +269,8 @@ pagefind-input, pagefind-results, pagefind-summary { display: block; --pagefind-
   .content-layout, .blog-layout { display: flex; flex-direction: column; gap: 54px; padding-bottom: 70px; }
   .page-aside { position: static; padding-top: 20px; border-top: 1px solid var(--line); }
   .prose h2 { margin-top: 54px; }
-  .carousel-track { grid-auto-columns: minmax(0, 82%); gap: 14px; }
+  .carousel-track { gap: 14px; }
+  .carousel-slide { flex-basis: 82%; width: 82%; max-width: 82%; }
   .gallery-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
   .blog-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 25px; border-top: 1px solid var(--line); }
   .sidebar-all { grid-column: 1 / -1; }
@@ -283,7 +285,7 @@ pagefind-input, pagefind-results, pagefind-summary { display: block; --pagefind-
   .page-shell, .breadcrumbs { width: calc(100% - 32px); }
   .header-inner, .footer-inner { width: calc(100% - 32px); }
   .header-tools { gap: 6px; }
-  .carousel-track { grid-auto-columns: minmax(0, 88%); }
+  .carousel-slide { flex-basis: 88%; width: 88%; max-width: 88%; }
   .gallery-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
