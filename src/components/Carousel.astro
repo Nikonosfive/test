@@ -21,12 +21,60 @@ import { sitePath } from '@/utils/paths';
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+  // イベント委譲にして、同じページに複数のカルーセルがあっても確実に操作できるようにする。
+  const updateCarouselButtons = (carousel: HTMLElement) => {
     const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
     const previous = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
     const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    const step = () => track?.querySelector<HTMLElement>('.carousel-slide')?.getBoundingClientRect().width ?? 320;
-    previous?.addEventListener('click', () => track?.scrollBy({ left: -step() - 20, behavior: 'smooth' }));
-    next?.addEventListener('click', () => track?.scrollBy({ left: step() + 20, behavior: 'smooth' }));
+    if (!track || !previous || !next) return;
+
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const canScroll = maxScroll > 2;
+    previous.disabled = !canScroll || track.scrollLeft <= 2;
+    next.disabled = !canScroll || track.scrollLeft >= maxScroll - 2;
+  };
+
+  const initializeCarousels = () => {
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+      if (carousel.dataset.carouselReady === 'true') return;
+      const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+      if (!track) return;
+
+      carousel.dataset.carouselReady = 'true';
+      const refresh = () => updateCarouselButtons(carousel);
+      track.addEventListener('scroll', refresh, { passive: true });
+      window.addEventListener('resize', refresh);
+      refresh();
+    });
+  };
+
+  // Astroのモジュールスクリプト実行タイミングに依存しないように初期化する。
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeCarousels, { once: true });
+  } else {
+    initializeCarousels();
+  }
+
+  // クリック時に現在のスライド幅と実際のgapから移動量を算出する。
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest<HTMLButtonElement>('[data-carousel-prev], [data-carousel-next]');
+    if (!button) return;
+
+    const carousel = button.closest<HTMLElement>('[data-carousel]');
+    const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
+    const firstSlide = track?.querySelector<HTMLElement>('.carousel-slide');
+    if (!carousel || !track || !firstSlide) return;
+
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || '0') || 0;
+    const distance = firstSlide.getBoundingClientRect().width + gap;
+    const direction = button.hasAttribute('data-carousel-next') ? 1 : -1;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const destination = Math.min(maxScroll, Math.max(0, track.scrollLeft + direction * distance));
+
+    track.scrollTo({ left: destination, behavior: 'smooth' });
   });
 </script>
