@@ -1,21 +1,33 @@
-// 画像を追加するときは public/images/gallery/ に置き、ここに1件追加してください。
+// 画像を追加するときは public/images/gallery/ に置き、ここに1件追加
 export const galleryItems = [
   {
-    title: '静かな風景',
-    description: '写真の説明をここに記入します。',
-    image: 'images/gallery/sample-01.svg',
-    alt: '山並みを抽象的に表現したプレースホルダー画像',
+    title: 'Nikon D100',
+    description: 'Nikon AF-S DX 16-85mm f/3.5-5.6G ED VR',
+    image: 'images/gallery/261211_1.jpg',
+    alt: '葉っぱを写した画像',
   },
   {
-    title: '街の断片',
-    description: '撮影場所や日付などを記入できます。',
-    image: 'images/gallery/sample-02.svg',
-    alt: '建物の輪郭を抽象的に表現したプレースホルダー画像',
+    title: 'Nikon D100',
+    description: 'Nikon AF-S DX 16-85mm f/3.5-5.6G ED VR',
+    image: 'images/gallery/261211_2.jpg',
+    alt: '地面に積み上がった銀杏の落ち葉',
   },
   {
-    title: '日々の記録',
-    description: '作品ごとの短いキャプションです。',
-    image: 'images/gallery/sample-03.svg',
-    alt: '植物を抽象的に表現したプレースホルダー画像',
+    title: 'Nikon D100',
+    description: 'Nikon AF-S DX 16-85mm f/3.5-5.6G ED VR',
+    image: 'images/gallery/261211_3.jpg',
+    alt: '艶のある銀杏の落ち葉',
+  },
+  {
+    title: 'Nikon D100',
+    description: 'Nikon AF-S DX 16-85mm f/3.5-5.6G ED VR',
+    image: 'images/gallery/261211_4.jpg',
+    alt: '一面のカラフルな落ち葉',
+  },
+  {
+    title: 'Nikon D100',
+    description: 'Nikon AF-S DX 16-85mm f/3.5-5.6G ED VR',
+    image: 'images/gallery/261211_5.jpg',
+    alt: '見上げた針葉樹',
   },
 ];
