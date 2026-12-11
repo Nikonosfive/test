@@ -13,6 +13,7 @@ const activities = [
     year: '2026',
     items: [
       'バイブコーディングによるPWA「Motan Player」を公開しました。',
+      '国土地理院のDEMをオフラインで閲覧するツールを制作しました。',
     ],
   },
   {
@@ -26,24 +27,20 @@ const activities = [
     year: '2024',
     items: [
       'SEI2423氏と共同で開発中の「Tabatch 7」を公開しました。',
-      'Tx Seiresを公開しました。',
-      '体育祭の技術関連・著作権関連の規定の助言を行いました。',
-      '文化祭の著作権関連の規定の制定に一部参加しました。',
+      'Tx Seriesを公開しました。',
     ],
   },
   {
     year: '2023',
     items: [
       '「映像・技術サポート」を設立し、文化祭公式ウェブサイト制作主幹をつとめました。',
-      '文化祭での技術領域における全面的な指揮を執りました。',
-      '文化祭・体育祭での技術的な規定を全て制作しました。',
-      '今年度から初めての取り組みとして、学校行事における著作権関連の規定を充実化させました。',
-      '美化委員の依頼をうけ、「西大和お掃除くん」を制作しました。',
-      'この年の生徒会公式ウェブサイトの全面的な制作に携わりました（私達の37期に引き続き、38期・39期でデザインを引き継いでいただきました。ありがとうございます）。',
-      '西大和学園SSH公式冊子「SSH通信（48号）」を制作しました。',
+      '文化祭・体育祭での技術領域における全面的な指揮（規定の作成・著作権管理含む）を執りました。',
+      '学内初の取り組みとして、学校行事での著作権関連の規定を充実させました。',
+      '生徒会公式ウェブサイト（設計・デザイン / 私達の37期に引き続き、38期、39期、40期でデザインを引き継いでいただきました。ありがとうございます）、美化委員「西大和お掃除くん」（主幹）に参加しました。',
+      '西大和学園SSH公式冊子「SSH通信（48号）」を制作（組版）しました。',
       '「中高の学校行事における著作物運用のための手引」を制作しました。',
       '校内のいくつかの団体のロゴを制作しました。',
-      '体育祭のスライドの制作主幹・デザインを努めました（次年度もデザインをほぼそのまま採用していただきました。ありがとうございます）。',
+      '体育祭のスライドの制作主幹・デザインを努めました（次年度もデザインを引き継いでいただきました。ありがとうございます）。',
     ],
   },
   {
@@ -51,8 +48,7 @@ const activities = [
     items: [
       '科学部の部誌の表紙＆本文デザインを担当しました。',
       '先輩のバンドに混ぜていただき、学祭のバンドコンテストで優勝しました。',
-      '生徒会公式ウェブサイトにデザイン担当で参加しました。',
-      '科学部公式ウェブサイトを制作しました。',
+      '科学部公式ウェブサイト（主幹）、生徒会公式ウェブサイト（デザイン）に参加しました。',
     ],
   },
   {
@@ -66,7 +62,7 @@ const activities = [
     year: '2020',
     items: [
       '友人のブログのロゴを制作しました。',
-      '西大和学園アンバサダーのウェブサイトの制作にデザイン担当で参加しました。',
+      '西大和学園アンバサダーのウェブサイト（デザイン）に参加しました。',
     ],
   },
   {
@@ -77,7 +73,6 @@ const activities = [
   },
 ];
 
-// 元ページに掲載されているTADRロゴ。Google Sitesの公開画像をそのまま参照します。
 const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdpQQkv0GywgvKWBxprdbtgHgx_ncSSXuGiuoC4RUC4WWtWkjfxNTt3i1UARxKWp93H1OsRDVmdRbpi8KhZR8mzylDuVGk5XBXqjG80V6rx3vN7O0P5Q0L1yLm2BXt2E-f5cGH7WCVgSegpIniczG0EBtBpGArMkxy9HSm4xfIovaShzGT6ypTmEcz5H6b-RZEL2MracechQ5YL-h_pWImmKkVjsqoetmYWc1At8cQ=w1280';
 ---
 
@@ -87,9 +82,9 @@ const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdp
   breadcrumbs={[{ label: '運営者について' }]}
 >
   <header class="page-intro page-shell">
-    <p class="eyebrow">ABOUT ADMINISTRATOR</p>
+    <p class="eyebrow">About Administrator</p>
     <h1>運営者について</h1>
-    <p>T.A Design Room / TADRについて、そして運営者であるニコワンについて紹介します。</p>
+    <p>T.A Design Room / TADRについて紹介します。</p>
   </header>
 
   <div class="content-layout page-shell about-layout">
@@ -97,7 +92,6 @@ const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdp
       <Toc items={tocItems} />
 
       <section id="about-tadr" class="about-section">
-        <p class="eyebrow">ABOUT TADR</p>
         <h2>T.A Design Roomについて</h2>
         <div class="about-organization">
           <figure class="about-logo">
@@ -105,24 +99,22 @@ const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdp
           </figure>
           <div>
             <h3>T.A Design Room</h3>
-            <p>T.A Design Room / TADR は ニコワン（Nikonosfive） が運営する、主にウェブ開発をおこなう任意団体です。</p>
+            <p>T.A Design Room / TADR は ニコワン（Nikonosfive） が運営する、主にウェブ開発をおこなうプロジェクトです。</p>
           </div>
         </div>
       </section>
 
       <section id="about-administrator" class="about-section">
-        <p class="eyebrow">ADMINISTRATOR</p>
         <h2>管理者について</h2>
         <h3 class="administrator-name">ニコワン / Niko'one</h3>
         <p>ユーザー名や英名では Nikonosfive を利用している事が多いです。</p>
-        <p>元西大和学園生（37期）です。技術統括局員として学校行事の音響や著作権管理、撮影などを指揮するとともに任意団体「映像・技術サポート」を設立し文化祭のウェブサイト制作などの中心を担いました。</p>
+        <p>元西大和学園生（37期）です。技術統括局員として裏方仕事をする一方で、任意団体「映像・技術サポート」を設立し文化祭のウェブサイト制作などの中心を担いました。</p>
         <p>他方、科学部では部長をつとめ全国科学部連合の設立の場に立ち会いました。</p>
-        <p>趣味は写真撮影や生物観察で、土木愛好家です。ドラムも10年ほど習い続けました。</p>
+        <p>趣味は写真撮影や生物観察で、土木愛好家です。ドラムも嗜みます。</p>
         <p class="administrator-email"><a href="mailto:nikonosfive@tadr-tech.info">nikonosfive@tadr-tech.info</a></p>
       </section>
 
       <section id="activities" class="about-section">
-        <p class="eyebrow">ACTIVITY HISTORY</p>
         <h2>主な活動記録</h2>
         <div class="activity-timeline">
           {activities.map((period) => (
@@ -138,13 +130,13 @@ const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdp
     </article>
 
     <aside class="page-aside about-aside">
-      <p class="eyebrow">PROFILE</p>
+      <p class="eyebrow">Profile</p>
       <dl>
         <div><dt>運営</dt><dd>T.A Design Room / TADR</dd></div>
         <div><dt>管理者</dt><dd>ニコワン / Niko'one</dd></div>
         <div><dt>別名義</dt><dd>Nikonosfive</dd></div>
       </dl>
-      <p class="eyebrow about-contact-label">CONTACT</p>
+      <p class="eyebrow about-contact-label">Contact</p>
       <a href="mailto:nikonosfive@tadr-tech.info">nikonosfive@tadr-tech.info</a>
     </aside>
   </div>
