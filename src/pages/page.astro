@@ -1,80 +1,194 @@
 ---
 import SiteLayout from '@/layouts/SiteLayout.astro';
-import LinkButton from '@/components/LinkButton.astro';
-import ImageLink from '@/components/ImageLink.astro';
-import Carousel from '@/components/Carousel.astro';
 import Toc from '@/components/Toc.astro';
-import SocialLinks from '@/components/SocialLinks.astro';
-import Accordion from '@/components/Accordion.astro';
-import Tabs from '@/components/Tabs.astro';
-import { galleryItems } from '@/data/gallery';
+
 const tocItems = [
-  { id: 'text-links', label: 'テキストリンク' },
-  { id: 'image-links', label: '画像付きリンク' },
-  { id: 'carousel', label: '画像カルーセル' },
-  { id: 'social', label: 'SNSリンク' },
-  { id: 'accordion', label: 'アコーディオン' },
-  { id: 'tabs', label: 'タブメニュー' },
+  { id: 'about-tadr', label: 'T.A Design Roomについて' },
+  { id: 'about-administrator', label: '管理者について' },
+  { id: 'activities', label: '主な活動記録' },
 ];
+
+const activities = [
+  {
+    year: '2026',
+    items: [
+      'バイブコーディングによるPWA「Motan Player」を公開しました。',
+    ],
+  },
+  {
+    year: '2025',
+    items: [
+      'SEI2423氏と共同で開発中の「Tabatch 8」を公開しました。',
+      '地理のデータを取りまとめる「地理の扉」を公開しました。',
+    ],
+  },
+  {
+    year: '2024',
+    items: [
+      'SEI2423氏と共同で開発中の「Tabatch 7」を公開しました。',
+      'Tx Seiresを公開しました。',
+      '体育祭の技術関連・著作権関連の規定の助言を行いました。',
+      '文化祭の著作権関連の規定の制定に一部参加しました。',
+    ],
+  },
+  {
+    year: '2023',
+    items: [
+      '「映像・技術サポート」を設立し、文化祭公式ウェブサイト制作主幹をつとめました。',
+      '文化祭での技術領域における全面的な指揮を執りました。',
+      '文化祭・体育祭での技術的な規定を全て制作しました。',
+      '今年度から初めての取り組みとして、学校行事における著作権関連の規定を充実化させました。',
+      '美化委員の依頼をうけ、「西大和お掃除くん」を制作しました。',
+      'この年の生徒会公式ウェブサイトの全面的な制作に携わりました（私達の37期に引き続き、38期・39期でデザインを引き継いでいただきました。ありがとうございます）。',
+      '西大和学園SSH公式冊子「SSH通信（48号）」を制作しました。',
+      '「中高の学校行事における著作物運用のための手引」を制作しました。',
+      '校内のいくつかの団体のロゴを制作しました。',
+      '体育祭のスライドの制作主幹・デザインを努めました（次年度もデザインをほぼそのまま採用していただきました。ありがとうございます）。',
+    ],
+  },
+  {
+    year: '2022',
+    items: [
+      '科学部の部誌の表紙＆本文デザインを担当しました。',
+      '先輩のバンドに混ぜていただき、学祭のバンドコンテストで優勝しました。',
+      '生徒会公式ウェブサイトにデザイン担当で参加しました。',
+      '科学部公式ウェブサイトを制作しました。',
+    ],
+  },
+  {
+    year: '2021',
+    items: [
+      '動画ファイル閲覧ツール「Gizi-Tube」をSEI2423氏と共同で制作しました。',
+      '学校内の組織のロゴをいくつか制作しました。',
+    ],
+  },
+  {
+    year: '2020',
+    items: [
+      '友人のブログのロゴを制作しました。',
+      '西大和学園アンバサダーのウェブサイトの制作にデザイン担当で参加しました。',
+    ],
+  },
+  {
+    year: '2019',
+    items: [
+      '「TADR」を設立しました。当初は違う名称で、その略称が「TADR」です。',
+    ],
+  },
+];
+
+// 元ページに掲載されているTADRロゴ。Google Sitesの公開画像をそのまま参照します。
+const tadrLogo = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdpQQkv0GywgvKWBxprdbtgHgx_ncSSXuGiuoC4RUC4WWtWkjfxNTt3i1UARxKWp93H1OsRDVmdRbpi8KhZR8mzylDuVGk5XBXqjG80V6rx3vN7O0P5Q0L1yLm2BXt2E-f5cGH7WCVgSegpIniczG0EBtBpGArMkxy9HSm4xfIovaShzGT6ypTmEcz5H6b-RZEL2MracechQ5YL-h_pWImmKkVjsqoetmYWc1At8cQ=w1280';
 ---
-<SiteLayout title="汎用ページ" description="自由な用途に使える汎用ページと、再利用できるUIパーツの見本です。" breadcrumbs={[{ label: '汎用ページ' }]}>
+
+<SiteLayout
+  title="運営者について"
+  description="T.A Design Room / TADRの活動と、運営者ニコワン / Niko'oneについて紹介します。"
+  breadcrumbs={[{ label: '運営者について' }]}
+>
   <header class="page-intro page-shell">
-    <p class="eyebrow">General Page / Component Library</p>
-    <h1>汎用ページ</h1>
-    <p>このページは、プロフィール、案内、解説、プロジェクト紹介など、用途を限定せずに使えるページです。下部には共通パーツの使用例をまとめています。</p>
+    <p class="eyebrow">ABOUT ADMINISTRATOR</p>
+    <h1>運営者について</h1>
+    <p>T.A Design Room / TADRについて、そして運営者であるニコワンについて紹介します。</p>
   </header>
-  <div class="content-layout page-shell">
-    <article class="prose">
-      <section class="nested-pages-index">
-        <p class="eyebrow">Page Hierarchy / Markdown</p>
-        <h2>階層ページのサンプル</h2>
-        <p>Markdownファイルをフォルダに追加すると、下位ページを何階層でも作成できます。以下は実際に生成されるサンプルです。</p>
-        <div class="button-row">
-          <LinkButton href="/page/guide/" label="ガイド（第1階層）" />
-          <LinkButton href="/page/guide/first-page/" label="最初の下位ページ" />
+
+  <div class="content-layout page-shell about-layout">
+    <article class="prose about-prose">
+      <Toc items={tocItems} />
+
+      <section id="about-tadr" class="about-section">
+        <p class="eyebrow">ABOUT TADR</p>
+        <h2>T.A Design Roomについて</h2>
+        <div class="about-organization">
+          <figure class="about-logo">
+            <img src={tadrLogo} alt="T.A Design Room / TADRのロゴ" loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <h3>T.A Design Room</h3>
+            <p>T.A Design Room / TADR は ニコワン（Nikonosfive） が運営する、主にウェブ開発をおこなう任意団体です。</p>
+          </div>
         </div>
       </section>
-      <Toc items={tocItems} />
-      <h2 id="text-links">テキストリンク</h2>
-      <p>塗りつぶしを避け、細い下線と文字で構成したシンプルなリンクボタンです。</p>
-      <div class="button-row"><LinkButton href="/blog/" label="ブログを見る" /><LinkButton href="https://example.com" label="外部サイト" external /></div>
 
-      <h2 id="image-links">画像付きリンク</h2>
-      <p>画像と短い説明を組み合わせたカード型リンクです。画像は遅延読み込みにしています。</p>
-      <div class="feature-grid feature-grid-two">
-        <ImageLink href="/gallery/" image="images/gallery/sample-01.svg" alt="写真のイメージ" title="Gallery" description="写真をまとめたページ" />
-        <ImageLink href="/blog/" image="images/gallery/sample-02.svg" alt="文章のイメージ" title="Journal" description="日々の記録を読む" />
-      </div>
+      <section id="about-administrator" class="about-section">
+        <p class="eyebrow">ADMINISTRATOR</p>
+        <h2>管理者について</h2>
+        <h3 class="administrator-name">ニコワン / Niko'one</h3>
+        <p>ユーザー名や英名では Nikonosfive を利用している事が多いです。</p>
+        <p>元西大和学園生（37期）です。技術統括局員として学校行事の音響や著作権管理、撮影などを指揮するとともに任意団体「映像・技術サポート」を設立し文化祭のウェブサイト制作などの中心を担いました。</p>
+        <p>他方、科学部では部長をつとめ全国科学部連合の設立の場に立ち会いました。</p>
+        <p>趣味は写真撮影や生物観察で、土木愛好家です。ドラムも10年ほど習い続けました。</p>
+        <p class="administrator-email"><a href="mailto:nikonosfive@tadr-tech.info">nikonosfive@tadr-tech.info</a></p>
+      </section>
 
-      <h2 id="carousel">画像カルーセル</h2>
-      <p>CSSのスクロールスナップを使った軽量なカルーセルです。マウス、タッチ、キーボードでも操作できます。</p>
-      <Carousel items={galleryItems} />
-
-      <h2 id="social">SNSリンク</h2>
-      <p>リンク先は <code>src/config/site.ts</code> で管理します。URLが空欄のSNSは自動的に表示されません。</p>
-      <SocialLinks />
-
-      <h2 id="accordion">アコーディオンメニュー</h2>
-      <Accordion items={[
-        { title: 'このサイトについて', content: 'サイトの目的や運営者情報などを掲載する場所です。文章はコンポーネントを呼び出すページ側で変更できます。' },
-        { title: '更新方法', content: 'ブログはMarkdownファイルを追加し、ギャラリーは画像を配置してデータ一覧に追加します。変更をGitHubへ反映すると自動で公開されます。' },
-        { title: 'カスタマイズ', content: '配色・余白・文字サイズなどは src/styles/global.css のCSS変数で一括管理します。' },
-      ]} />
-
-      <h2 id="tabs">タブメニュー</h2>
-      <p>タブはキーボードの左右矢印でも切り替えられます。</p>
-      <Tabs tabs={[
-        { id: 'overview', label: '概要', content: 'タブ内の文章や表示内容を切り替えられます。' },
-        { id: 'details', label: '詳細', content: '長い説明や補足情報を整理して表示する用途に向いています。' },
-        { id: 'notes', label: '備考', content: 'スマートフォンでも横幅を圧迫しすぎないシンプルなタブです。' },
-      ]} />
+      <section id="activities" class="about-section">
+        <p class="eyebrow">ACTIVITY HISTORY</p>
+        <h2>主な活動記録</h2>
+        <div class="activity-timeline">
+          {activities.map((period) => (
+            <section class="activity-year" aria-labelledby={`year-${period.year}`}>
+              <h3 id={`year-${period.year}`}>{period.year}<span>年</span></h3>
+              <ul>
+                {period.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
     </article>
-    <aside class="page-aside"><p class="eyebrow">PAGE NOTE</p><p>ページ本文はMarkdownまたはAstroコンポーネントで自由に組み立てられます。</p><LinkButton href="/gallery/" label="ギャラリーを見る" /></aside>
+
+    <aside class="page-aside about-aside">
+      <p class="eyebrow">PROFILE</p>
+      <dl>
+        <div><dt>運営</dt><dd>T.A Design Room / TADR</dd></div>
+        <div><dt>管理者</dt><dd>ニコワン / Niko'one</dd></div>
+        <div><dt>別名義</dt><dd>Nikonosfive</dd></div>
+      </dl>
+      <p class="eyebrow about-contact-label">CONTACT</p>
+      <a href="mailto:nikonosfive@tadr-tech.info">nikonosfive@tadr-tech.info</a>
+    </aside>
   </div>
 </SiteLayout>
 
 <style>
-  .nested-pages-index { margin: 0 0 38px; padding: 22px 0 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .nested-pages-index h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 20px; }
-  .nested-pages-index p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
+  .about-layout { align-items: start; }
+  .about-prose { min-width: 0; }
+  .about-section { margin-top: 76px; scroll-margin-top: 90px; }
+  .about-section:first-of-type { margin-top: 0; }
+  .about-section > .eyebrow { margin-bottom: 8px; }
+  .about-section > h2 { margin-top: 0; }
+  .about-organization { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 30px; margin-top: 28px; }
+  .about-logo { display: grid; place-items: center; width: 132px; aspect-ratio: 1; margin: 0; padding: 10px; border: 1px solid var(--line); }
+  .about-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .about-organization h3 { margin: 0 0 10px; font-size: 18px; font-weight: 400; }
+  .about-organization p { margin: 0; }
+  .administrator-name { margin-top: 26px !important; font-size: 20px !important; }
+  .administrator-email { margin-top: 24px !important; }
+  .activity-timeline { margin-top: 28px; border-top: 1px solid var(--line); }
+  .activity-year { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 24px; padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
+  .activity-year h3 { margin: 0; font: 400 23px/1.5 Arial, sans-serif; letter-spacing: .04em; }
+  .activity-year h3 span { margin-left: 4px; font: 12px 'Zen Old Mincho', serif; }
+  .activity-year ul { margin: 0; padding-left: 1.25em; }
+  .activity-year li { margin: 0 0 10px; padding-left: .25em; }
+  .activity-year li:last-child { margin-bottom: 0; }
+  .about-aside { padding-top: 20px; }
+  .about-aside dl { margin: 0 0 34px; }
+  .about-aside dl div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .about-aside dt { color: var(--muted); }
+  .about-aside dd { margin: 0; color: var(--text); }
+  .about-aside a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .about-contact-label { margin-top: 0; }
+
+  @media (max-width: 700px) {
+    .about-section { margin-top: 58px; }
+    .about-organization { grid-template-columns: 88px minmax(0, 1fr); gap: 18px; }
+    .about-logo { width: 88px; padding: 7px; }
+    .activity-year { grid-template-columns: 66px minmax(0, 1fr); gap: 14px; padding-block: 20px; }
+    .activity-year h3 { font-size: 19px; }
+  }
+  @media (max-width: 420px) {
+    .about-organization { grid-template-columns: 1fr; align-items: start; }
+    .about-logo { width: 82px; }
+    .activity-year { grid-template-columns: 1fr; gap: 8px; }
+  }
 </style>
