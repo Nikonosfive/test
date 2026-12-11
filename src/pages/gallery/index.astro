@@ -8,10 +8,9 @@ import { sitePath } from '@/utils/paths';
   <header class="page-intro page-shell">
     <p class="eyebrow">Gallery / Selected Images</p>
     <h1>ギャラリー</h1>
-    <p>写真、作品、視覚的な記録をまとめるページです。画像は public/images/gallery/ に追加し、src/data/gallery.ts に登録してください。</p>
+    <p>作例をピックアップしています。</p>
   </header>
   <section class="page-shell section-block gallery-page">
-    <Carousel items={galleryItems} label="ギャラリーの画像" />
     <div class="gallery-grid">
       {galleryItems.map((item, index) => (
         <figure class="gallery-card">
